@@ -1,0 +1,60 @@
+{
+  "name": "art",
+  "version": 1,
+  "schema": {
+    "visible": {
+      "type": "bit",
+      "default": 0,
+      "escape": false
+    },
+    "dateCreated": {
+      "type": "date",
+      "default": "CURRENT_DATE",
+      "escapeDefault": false
+    },
+    "internalName": {
+      "nullable": true
+    },
+    "title": {
+
+    },
+    "description": {
+      "type": "longtext",
+      "nullable": true,
+      "comment": "reserved for future use"
+    },
+    "tag": {
+      "nullable": true,
+      "comment": "reserved for future use"
+    },
+    "rating": {
+      "type": "enum",
+      "values": [
+        "safe",
+        "suggestive",
+        "mature",
+        "explicit"
+      ],
+      "default": "safe",
+      "comment": "reserved"
+    },
+    "warnings": {
+      "type": "flags",
+      "values": [
+        "Violence",
+        "ExcessiveViolence",
+        "Suggestive",
+        "Nsfw"
+      ],
+      "default": 0
+    },
+    "media": {
+      "type": "array",
+      "elementType": "single",
+      "element": {
+        "type": "pointer",
+        "target": "media"
+      }
+    }
+  }
+}

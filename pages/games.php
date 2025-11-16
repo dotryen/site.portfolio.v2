@@ -1,0 +1,121 @@
+<?php
+require_once "./secrets.php";
+require_once "./schemas/schema.php";
+
+const PREFIX = "game";
+const SEPARATOR = "_";
+
+function Comparison($first, $second) {
+    $firstTime = strtotime($first["dateCreated"]);
+    $secondTime = strtotime($second["dateCreated"]);
+    return $secondTime - $firstTime;
+}
+
+function FixURL($url) {
+    // return $url;
+    return str_replace("http://127.0.0.1/", "/", $url);
+}
+
+function CreateID(...$elements) {
+    array_unshift($elements, PREFIX);
+    return implode(SEPARATOR, $elements);
+}
+
+$conn = new mysqli(SQL_SERVER, SQL_USER, SQL_PASSWORD, SQL_DATABASE);
+if ($conn->connect_error) {
+    exit("bitch");
+}
+
+$schema = new SchemaMono("./schemas/game.json");
+$handle = $schema->CreateHandle();
+
+$data = &$handle->SelectAll($conn);
+foreach ($data as &$item) {
+    $item["media"]->Select($conn); // resolve ahead of time
+}
+
+usort($data, "Comparison");
+
+$categoryYear = -1;
+?>
+
+<div class="pageTitle container vertical centered">
+    <div class="content container vertical">
+        <h1>.GAMES</h1>
+    </div>
+</div>
+<div class="bestFit datedList container vertical centered">
+    <?php foreach ($data as $key => &$item) {
+        if ($item["visible"] == 0) continue;
+        
+        $year = explode("-", $item["dateCreated"])[0];
+
+        if ($categoryYear != $year) {
+            if ($categoryYear != -1) echo("</ul>");
+            echo("<div class='year container'><h1>$year</h1><div></div></div>");
+            echo('<ul class="container vertical stretched">');
+
+            $categoryYear = $year;
+        }
+        ?>
+        <li focus="<?php echo CreateID($key) ?>">
+            <div class="solid background fullscreen" style="background-color: var(--fg-accent-color);"></div>
+            <?php
+            // $item["media"]->Select($conn);
+            
+            if (count($item["media"]) > 0) {
+                $url = FixURL($item["media"][0]["urlSmall"]);
+                ?>
+                <div class="image background fullscreen" style="background-image: url('<?php echo $url ?>');"></div>
+            <?php }?>
+            <div class="stretched content container vertical">
+                <div class="container">
+                    <h1 class="title"><?php echo $item["title"] ?></h1>
+                </div>
+                <div class="separator"></div>
+                <div class="description">
+                    <h3><?php echo $item["tag"] ?></h3>
+                    <p>.ENGINE : .<?php echo strtoupper($item["engine"] ?? "") ?></p>
+                    <p>.STATUS : .<?php echo strtoupper($item["status"] ?? "") ?></p>
+                </div>
+            </div>
+        </li>
+    <?php } ?>
+    </ul> <?php // shhhhh shut up phpstorm. i am thinking 3 braincells ahead of you ?>
+</div>
+<div id="gameFocus" class="fullscreen blur">
+    <?php foreach ($data as $key => &$item) { ?>
+    <div id="<?php echo CreateID($key) ?>" class="focus fullscreen container vertical stretched">
+        <div class="header container">
+            <h1>VIEW_GAME // <?php echo $item["title"] ?></h1>
+            <div class="close"></div>
+        </div>
+        <div class="separator"></div>
+        <div class="content container stretched">
+            <div>
+                <p><?php echo $item["description"] ?></p>
+            </div>
+            <div class="entries container stretched">
+                <?php if (count($item["media"]) > 1) { ?>
+                    <div class="left control"></div>
+                <?php } ?>
+                <div class="viewport container">
+                    <?php foreach ($item["media"] as $mediaKey => $media) { ?>
+                        <div id="<?php echo CreateID($key, $mediaKey) ?>" class="entry fullscreen container vertical">
+                            <img src="<?php echo FixURL($media["url"]) ?>" class="content">
+                            <div class="data subContainer container">
+                                <h1><?php echo $media["title"] ?></h1>
+                                <div class="separator"></div>
+                                <p><?php echo $media["description"] ?></p>
+                            </div>
+                        </div>
+                    <?php } ?>
+                </div>
+                <?php if (count($item["media"]) > 1) { ?>
+                    <div class="right control"></div>
+                <?php } ?>
+            </div>
+        </div>
+    </div>
+    <?php } ?>
+</div>

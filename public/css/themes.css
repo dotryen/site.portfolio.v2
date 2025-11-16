@@ -1,0 +1,17 @@
+.lightTheme {
+    --fg-color: black;
+    --bg-color: #dfdfdf;
+    --fg-accent-color: #ff2563;
+    --bg-accent-color: white;
+    
+    --border-filter: brightness(0%);
+}
+
+.darkTheme {
+    --fg-color: white;
+    --bg-color: black;
+    --fg-accent-color: #ff2563;
+    --bg-accent-color: black;
+
+    --border-filter: brightness(100%);
+}

@@ -1,0 +1,55 @@
+{
+  "name": "game",
+  "version": 1,
+  "schema": {
+    "visible": {
+      "type": "bit",
+      "default": 0,
+      "escape": false
+    },
+    "dateCreated": {
+      "type": "date",
+      "default": "CURRENT_DATE",
+      "escapeDefault": false
+    },
+    "internalName": {
+      "nullable": true
+    },
+    "title": {
+
+    },
+    "description": {
+      "type": "longtext",
+      "nullable": true
+    },
+    "tag": {
+      "nullable": true
+    },
+    "engine": {
+      "nullable": true
+    },
+    "status": {
+      "nullable": true
+    },
+    "links": {
+      "type": "array",
+      "elementType": "schema",
+      "element": {
+        "title": {
+          
+        },
+        "url": {
+          "type": "text"
+        }
+      }
+    },
+    "media": {
+      "type": "array",
+      "elementType": "single",
+      "element": {
+        "type": "pointer",
+        "target": "media"
+      }
+    }
+  }
+}

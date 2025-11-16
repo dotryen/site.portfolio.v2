@@ -1,0 +1,60 @@
+{
+  "name": "media",
+  "version": 1,
+  "schema": {
+    "timestamp": {
+      "type": "timestamp",
+      "default": "CURRENT_TIMESTAMP",
+      "escapeDefault": false
+    },
+    "type": {
+      "type": "enum",
+      "values": [
+        "still",
+        "anim",
+        "video",
+        "youtube"
+      ]
+    },
+    "internalName": {
+      "nullable": true
+    },
+    "title": {
+
+    },
+    "description": {
+      "type": "longtext",
+      "nullable": true
+    },
+    "rating": {
+      "type": "enum",
+      "values": [
+        "safe",
+        "suggestive",
+        "mature",
+        "explicit"
+      ],
+      "default": "safe",
+      "comment": "reserved for future use"
+    },
+    "warnings": {
+      "type": "flags",
+      "values": [
+        
+      ],
+      "comment": "reserved for future use"
+    },
+    "url": {
+      "type": "text",
+      "nullable": true
+    },
+    "urlSmall": {
+      "type": "text",
+      "nullable": true
+    },
+    "urlThumb": {
+      "type": "text",
+      "nullable": true
+    }
+  }
+}

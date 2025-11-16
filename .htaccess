@@ -1,0 +1,10 @@
+DirectoryIndex index.php
+Options -Indexes
+
+RewriteEngine On
+
+RewriteCond %{SCRIPT_FILENAME} !-d
+RewriteCond %{SCRIPT_FILENAME} !-f
+RewriteRule ^ index.php [L]
+
+RewriteRule !^(assets/|public/|index\.php) [NC,F]

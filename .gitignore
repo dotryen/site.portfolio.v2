@@ -1,0 +1,8 @@
+node_modules/
+vendor/
+assets
+
+composer.lock
+package-lock.json
+
+secrets.php

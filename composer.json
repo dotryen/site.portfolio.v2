@@ -1,0 +1,15 @@
+{
+  "name": "vendor_name/professional",
+  "description": "description",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "ryen",
+      "email": "email@example.com"
+    }
+  ],
+  "require": {
+    "bramus/router": "~1.6"
+  }
+}

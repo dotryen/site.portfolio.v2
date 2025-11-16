@@ -1,0 +1,27 @@
+#gridBackground {
+    position: fixed;
+    top: -50%;
+    left: 0;
+
+    width: 400vw;
+    height: 400vh;
+
+    background-image: url("/public/images/backgroundElement.png");
+    background-repeat: repeat;
+    filter: opacity(50%);
+    z-index: -100;
+
+    pointer-events: none;
+
+    animation: 60s linear infinite GridAnim;
+}
+
+@keyframes GridAnim {
+    from {
+        transform: translateX(0px) translateY(0px);
+    }
+
+    to {
+        transform: translateX(-512px) translateY(256px);
+    }
+}
